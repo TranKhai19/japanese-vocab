@@ -3,7 +3,7 @@
 // App State
 const state = {
   currentTab: 'dashboard', // dashboard, flashcards, quiz, grammar, dictionary
-  selectedLesson: 1, // 1 to 9
+  selectedLesson: 1, // 1 to 10
   learningMode: 'vocab', // vocab, expressions
   flashcards: {
     cards: [],
@@ -179,7 +179,8 @@ function initDashboard() {
       6: "Ăn uống, xem phim, địa điểm hành động, rủ rê. Ngữ pháp をします, で, ませんか.",
       7: "Sử dụng công cụ, tặng quà, nhận quà. Ngữ pháp で V, に あげます, もらいます.",
       8: "Khen ngợi, miêu tả tính chất của người và vật. Ngữ pháp Tính từ đuôi な và đuôi い.",
-      9: "Sở thích, sở hữu, hiểu biết, nguyên nhân. Ngữ pháp があります, わかります, から."
+      9: "Sở thích, sở hữu, hiểu biết, nguyên nhân. Ngữ pháp があります, わかります, から.",
+      10: "Sự tồn tại của người/vật, vị trí tương đối. Ngữ pháp あります, います, N の Vị trí, N や N など."
     };
     
     card.innerHTML = `
@@ -849,8 +850,8 @@ function initGrammarControls() {
   const sidebar = document.getElementById('grammar-sidebar');
   sidebar.innerHTML = '';
   
-  // Generate side buttons for lessons 1 to 9
-  for (let i = 1; i <= 9; i++) {
+  // Generate side buttons for lessons 1 to 10
+  for (let i = 1; i <= 10; i++) {
     const btn = document.createElement('button');
     btn.className = 'grammar-sidebar-btn';
     btn.innerText = `Bài học số ${i}`;

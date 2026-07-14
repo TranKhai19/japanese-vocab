@@ -4269,6 +4269,416 @@ window.VOCAB_DATA = [
         "meaning": "Hẹn anh/chị lần sau vậy. (Cách từ chối khéo một lời mời mà không muốn làm phật lòng người đưa ra lời mời)"
       }
     ]
+  },
+  {
+    "lesson": 10,
+    "title": "Bài 10",
+    "vocabulary": [
+      {
+        "id": 1,
+        "word": "あります",
+        "pos": "V",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Có, ở (tồn tại, dùng cho đồ vật, thực vật)"
+      },
+      {
+        "id": 2,
+        "word": "います",
+        "pos": "V",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Có, ở (tồn tại, dùng cho người và động vật sống)"
+      },
+      {
+        "id": 3,
+        "word": "いろいろ[na]",
+        "pos": "A な",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Nhiều, đa dạng (về chủng loại)"
+      },
+      {
+        "id": 4,
+        "word": "おとこの ひと",
+        "pos": "N",
+        "kanji": "男の人",
+        "sino_vietnamese": "NAM NHÂN",
+        "meaning": "Người nam"
+      },
+      {
+        "id": 5,
+        "word": "おんなの ひと",
+        "pos": "N",
+        "kanji": "女の人",
+        "sino_vietnamese": "NỮ NHÂN",
+        "meaning": "Người nữ"
+      },
+      {
+        "id": 6,
+        "word": "おtoco no co",
+        "pos": "N",
+        "kanji": "男の子",
+        "sino_vietnamese": "NAM TỬ",
+        "meaning": "Bé trai"
+      },
+      {
+        "id": 7,
+        "word": "おんなの こ",
+        "pos": "N",
+        "kanji": "女の子",
+        "sino_vietnamese": "NỮ TỬ",
+        "meaning": "Bé gái"
+      },
+      {
+        "id": 8,
+        "word": "いぬ",
+        "pos": "N",
+        "kanji": "犬",
+        "sino_vietnamese": "KHUYỂN",
+        "meaning": "Chó"
+      },
+      {
+        "id": 9,
+        "word": "ねこ",
+        "pos": "N",
+        "kanji": "猫",
+        "sino_vietnamese": "MIÊU",
+        "meaning": "Mèo"
+      },
+      {
+        "id": 10,
+        "word": "パンダ",
+        "pos": "N",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Gấu trúc"
+      },
+      {
+        "id": 11,
+        "word": "ぞう",
+        "pos": "N",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Voi"
+      },
+      {
+        "id": 12,
+        "word": "き",
+        "pos": "N",
+        "kanji": "木",
+        "sino_vietnamese": "MỘC",
+        "meaning": "Cây"
+      },
+      {
+        "id": 13,
+        "word": "もの",
+        "pos": "N",
+        "kanji": "物",
+        "sino_vietnamese": "VẬT",
+        "meaning": "Vật, đồ vật"
+      },
+      {
+        "id": 14,
+        "word": "でんち",
+        "pos": "N",
+        "kanji": "電池",
+        "sino_vietnamese": "ĐIỆN TRÌ",
+        "meaning": "Pin"
+      },
+      {
+        "id": 15,
+        "word": "はこ",
+        "pos": "N",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Hộp"
+      },
+      {
+        "id": 16,
+        "word": "スイッチ",
+        "pos": "N",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Công tắc"
+      },
+      {
+        "id": 17,
+        "word": "れいぞうこ",
+        "pos": "N",
+        "kanji": "冷蔵庫",
+        "sino_vietnamese": "LÃNH TÀNG KHỐ",
+        "meaning": "Tủ lạnh"
+      },
+      {
+        "id": 18,
+        "word": "テーブル",
+        "pos": "N",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Bàn"
+      },
+      {
+        "id": 19,
+        "word": "ベッド",
+        "pos": "N",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Giường"
+      },
+      {
+        "id": 20,
+        "word": "たな",
+        "pos": "N",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Cái kệ"
+      },
+      {
+        "id": 21,
+        "word": "ドア",
+        "pos": "N",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Cửa"
+      },
+      {
+        "id": 22,
+        "word": "まど",
+        "pos": "N",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Cửa sổ"
+      },
+      {
+        "id": 23,
+        "word": "ポスト",
+        "pos": "N",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Hộp thư, hòm thư"
+      },
+      {
+        "id": 24,
+        "word": "ビル",
+        "pos": "N",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Toà nhà"
+      },
+      {
+        "id": 25,
+        "word": "ATM エーティーエム",
+        "pos": "N",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Máy rút tiền tự động ATM"
+      },
+      {
+        "id": 26,
+        "word": "コンビニ",
+        "pos": "N",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Cửa hàng tiện lợi (mở 24/24)"
+      },
+      {
+        "id": 27,
+        "word": "こうえん",
+        "pos": "N",
+        "kanji": "公園",
+        "sino_vietnamese": "CÔNG VIÊN",
+        "meaning": "Công viên"
+      },
+      {
+        "id": 28,
+        "word": "きっさてん",
+        "pos": "N",
+        "kanji": "喫茶店",
+        "sino_vietnamese": "KHIẾT TRÀ ĐIẾM",
+        "meaning": "Quán giải khát, quán cà-phê"
+      },
+      {
+        "id": 29,
+        "word": "～や",
+        "pos": "",
+        "kanji": "～屋",
+        "sino_vietnamese": "ỐC",
+        "meaning": "Hiệu ~, cửa hàng ~"
+      },
+      {
+        "id": 30,
+        "word": "のりば",
+        "pos": "N",
+        "kanji": "乗り場",
+        "sino_vietnamese": "THỪA TRƯỜNG",
+        "meaning": "Điểm đón (xe, taxi, v.v.)"
+      },
+      {
+        "id": 31,
+        "word": "けん",
+        "pos": "N",
+        "kanji": "県",
+        "sino_vietnamese": "HUYỆN",
+        "meaning": "Tỉnh"
+      },
+      {
+        "id": 32,
+        "word": "うえ",
+        "pos": "",
+        "kanji": "上",
+        "sino_vietnamese": "THƯỢNG",
+        "meaning": "Trên"
+      },
+      {
+        "id": 33,
+        "word": "した",
+        "pos": "",
+        "kanji": "下",
+        "sino_vietnamese": "HẠ",
+        "meaning": "Dưới"
+      },
+      {
+        "id": 34,
+        "word": "まえ",
+        "pos": "",
+        "kanji": "前",
+        "sino_vietnamese": "TIỀN",
+        "meaning": "Trước"
+      },
+      {
+        "id": 35,
+        "word": "うしろ",
+        "pos": "",
+        "kanji": "後ろ",
+        "sino_vietnamese": "HẬU",
+        "meaning": "Sau"
+      },
+      {
+        "id": 36,
+        "word": "みぎ",
+        "pos": "",
+        "kanji": "右",
+        "sino_vietnamese": "HỮU",
+        "meaning": "Phải (phía bên phải みぎがわ)"
+      },
+      {
+        "id": 37,
+        "word": "ひだり",
+        "pos": "",
+        "kanji": "左",
+        "sino_vietnamese": "TẢ",
+        "meaning": "Trái (phía bên trái ひだりがわ)"
+      },
+      {
+        "id": 38,
+        "word": "なか",
+        "pos": "",
+        "kanji": "中",
+        "sino_vietnamese": "TRUNG",
+        "meaning": "Trong"
+      },
+      {
+        "id": 39,
+        "word": "そと",
+        "pos": "",
+        "kanji": "外",
+        "sino_vietnamese": "NGOẠI",
+        "meaning": "Ngoài"
+      },
+      {
+        "id": 40,
+        "word": "となり",
+        "pos": "",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "Bên cạnh"
+      },
+      {
+        "id": 41,
+        "word": "ちかく",
+        "pos": "",
+        "kanji": "近く",
+        "sino_vietnamese": "CẬN",
+        "meaning": "Gần"
+      },
+      {
+        "id": 42,
+        "word": "あいだ",
+        "pos": "",
+        "kanji": "間",
+        "sino_vietnamese": "GIAN",
+        "meaning": "Giữa, ở giữa"
+      },
+      {
+        "id": 43,
+        "word": "～や～[など]",
+        "pos": "",
+        "kanji": "",
+        "sino_vietnamese": "",
+        "meaning": "~ và ~, [v.v.]"
+      },
+      {
+        "id": 44,
+        "word": "ひがし",
+        "pos": "",
+        "kanji": "東",
+        "sino_vietnamese": "ĐÔNG",
+        "meaning": "Đông (phía Đông ひがしがわ)"
+      },
+      {
+        "id": 45,
+        "word": "にし",
+        "pos": "",
+        "kanji": "西",
+        "sino_vietnamese": "TÂY",
+        "meaning": "Tây (phía Tây にしがわ)"
+      },
+      {
+        "id": 46,
+        "word": "みなみ",
+        "pos": "",
+        "kanji": "南",
+        "sino_vietnamese": "NAM",
+        "meaning": "Nam (phía Nam みなみがわ)"
+      },
+      {
+        "id": 47,
+        "word": "きた",
+        "pos": "",
+        "kanji": "北",
+        "sino_vietnamese": "BẮC",
+        "meaning": "Bắc (phía Bắc きたがわ)"
+      }
+    ],
+    "expressions": [
+      {
+        "japanese": "[どうも]すみません。",
+        "meaning": "Cảm ơn."
+      },
+      {
+        "japanese": "ナンプラー",
+        "meaning": "Nước mắm"
+      },
+      {
+        "japanese": "コーナー",
+        "meaning": "Góc, khu vực"
+      },
+      {
+        "japanese": "いちばん下",
+        "reading": "(した)",
+        "meaning": "Ở dưới cùng"
+      },
+      {
+        "japanese": "東京ディズニーランド",
+        "reading": "(とうきょう)",
+        "meaning": "Công viên Tokyo Disneyland"
+      },
+      {
+        "japanese": "アジアストア",
+        "meaning": "Tên một siêu thị giả định"
+      }
+    ]
   }
 ];
 
@@ -4524,6 +4934,33 @@ window.GRAMMAR_DATA = {
       "structure": "S1 から、S2 / どうして S か",
       "explanation": "Vì S1 nên S2 / Tại sao lại S? から chỉ nguyên nhân lý do.",
       "example": "時間がないから、テレビを見ません。(Vì không có thời gian nên tôi không xem TV.) / どうして 学校を 休みましたか。- 熱がありましたから。(Tại sao bạn nghỉ học? - Vì tôi bị sốt.)"
+    }
+  ],
+  "10": [
+    {
+      "structure": "N1 (Địa điểm) に N2 が あります / います",
+      "explanation": "Có N2 ở địa điểm N1. Dùng để biểu thị sự tồn tại của đồ vật, người hoặc động vật ở một nơi nào đó. Trợ từ に chỉ nơi tồn tại, が chỉ đối tượng tồn tại. あります dùng cho vật vô tri, thực vật; います dùng cho người và động vật.",
+      "example": "教室に 先生が います。(Trong phòng học có giáo viên.) / 机の上に 本が あります。(Trên bàn có cuốn sách.)"
+    },
+    {
+      "structure": "N2 は N1 (Địa điểm) に あります / います",
+      "explanation": "N2 thì ở địa điểm N1. Mẫu câu này dùng khi muốn đưa danh từ chỉ người/vật (N2) lên làm chủ đề để thuyết minh vị trí của nó.",
+      "example": "ミラーさんは 事務所に います。(Anh Miller ở văn phòng.) / 辞書は 机の上に あります。(Quyển từ điển ở trên bàn.)"
+    },
+    {
+      "structure": "N1 (Vật/Người/Địa điểm) の N2 (Vị trí)",
+      "explanation": "Bổ nghĩa vị trí của N1. N2 là các từ chỉ phương hướng, vị trí như 上 (trên), 下 (dưới), 前 (trước), 後ろ (sau), 右 (phải), 左 (trái), 中 (trong), 外 (ngoài), 隣 (bên cạnh), 近く (gần), 間 (giữa).",
+      "example": "箱の 中に 何が ありますか。(Trong hộp có cái gì thế?)"
+    },
+    {
+      "structure": "N1 や N2 [など]",
+      "explanation": "N1 và N2 [v.v.]. Dùng để liệt kê không hoàn toàn (không giống trợ từ と dùng liệt kê toàn bộ). など (vân vân) thường được đặt sau danh từ cuối cùng.",
+      "example": "箱の中に 手紙や 写真が あります。(Trong hộp có thư, ảnh...)"
+    },
+    {
+      "structure": "N は どこに ありますか / いますか (hoặc だれ / 何 が いますか / ありますか)",
+      "explanation": "Hỏi vị trí hoặc đối tượng tồn tại. Dùng だれ / 何 để hỏi ai / cái gì đang tồn tại. Dùng どこ để hỏi vị trí.",
+      "example": "あそこに だれが いますか。(Ở kia có ai thế?) / 郵便局は どこに ありますか。(Bưu điện ở đâu vậy?)"
     }
   ]
 };
