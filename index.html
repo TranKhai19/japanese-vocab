@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nihongo Deck - Học Từ Vựng & Ngữ Pháp Minna no Nihongo Bài 1-9</title>
+  <meta name="description" content="Website học từ vựng, mẫu câu giao tiếp và ngữ pháp tiếng Nhật Minna no Nihongo từ bài 1 đến bài 9 với hệ thống thẻ nhớ flashcard 3D sinh động, phát âm tiếng Nhật và trắc nghiệm tương tác thông minh.">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Background Decorative Glowing Blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo" onclick="switchTab('dashboard')">
+        <div class="logo-icon">日</div>
+        <div class="logo-text">Nihongo<span>Deck</span></div>
+      </a>
+      
+      <nav>
+        <a class="nav-link" data-tab="dashboard">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Bảng điều khiển
+        </a>
+        <a class="nav-link" data-tab="flashcards">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+          Thẻ ghi nhớ
+        </a>
+        <a class="nav-link" data-tab="quiz">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Luyện trắc nghiệm
+        </a>
+        <a class="nav-link" data-tab="grammar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          Ngữ pháp
+        </a>
+        <a class="nav-link" data-tab="dictionary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Từ điển bài 1-9
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle-btn" title="Đổi giao diện Sáng/Tối">
+          <span id="theme-toggle-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Areas -->
+  <main class="container" style="margin-top: 24px;">
+    
+    <!-- 1. DASHBOARD SECTION -->
+    <section id="dashboard-section" class="section">
+      <div class="hero">
+        <div class="hero-inner">
+          <div class="hero-tag">Từ bài 1 đến bài 9</div>
+          <h1>Chinh phục tiếng Nhật<br>cùng <span>Nihongo Deck</span></h1>
+          <p>Học từ vựng, âm Hán Việt và cấu trúc ngữ pháp giáo trình Minna no Nihongo bằng phương pháp Flashcard 3D thông minh và các bài luyện trắc nghiệm sinh động. Lưu tiến độ học tập trực tiếp trên trình duyệt.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="state.selectedLesson=1; state.learningMode='vocab'; switchTab('flashcards')">
+              Bắt đầu học ngay (Bài 1)
+            </button>
+            <button class="btn btn-secondary" onclick="switchTab('dictionary')">
+              Tra cứu nhanh từ vựng
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel" style="padding: 24px;">
+        <h2 style="font-family: var(--font-heading); font-size: 26px; font-weight: 700; margin-bottom: 8px;">Danh sách bài học</h2>
+        <p style="color: var(--text-secondary); font-size: 15px; margin-bottom: 24px;">Lựa chọn một bài học dưới đây để bắt đầu luyện thẻ hoặc kiểm tra trắc nghiệm:</p>
+        
+        <div class="dashboard-grid" id="dashboard-grid">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FLASHCARD SECTION -->
+    <section id="flashcards-section" class="section">
+      <div class="flashcard-layout">
+        
+        <!-- Sidebar controls -->
+        <aside class="flashcard-sidebar">
+          <div class="sidebar-block">
+            <h4>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              Cài đặt bộ thẻ
+            </h4>
+            <div class="filter-group">
+              <label style="font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Chọn bài học</label>
+              <select class="select-filter" id="card-lesson-select" style="width: 100%; margin-bottom: 12px;">
+                <option value="1">Bài học số 1</option>
+                <option value="2">Bài học số 2</option>
+                <option value="3">Bài học số 3</option>
+                <option value="4">Bài học số 4</option>
+                <option value="5">Bài học số 5</option>
+                <option value="6">Bài học số 6</option>
+                <option value="7">Bài học số 7</option>
+                <option value="8">Bài học số 8</option>
+                <option value="9">Bài học số 9</option>
+              </select>
+
+              <label style="font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Chế độ luyện</label>
+              <select class="select-filter" id="card-mode-select" style="width: 100%; margin-bottom: 16px;">
+                <option value="vocab">Từ vựng cơ bản</option>
+                <option value="expressions">Mẫu câu, hội thoại</option>
+              </select>
+
+              <label class="checkbox-label">
+                <input type="checkbox" id="kanji-first-check">
+                <span>Ưu tiên hiện Kanji</span>
+              </label>
+
+              <label class="checkbox-label">
+                <input type="checkbox" id="auto-speak-check">
+                <span>Phát âm tự động (TTS)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sidebar-block" id="rating-controls-block">
+            <h4>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              Đánh giá từ vựng
+            </h4>
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.4; margin-bottom: 12px;">Đánh giá trạng thái ghi nhớ khi lật mặt sau của thẻ học:</p>
+            <div class="rating-buttons">
+              <button class="btn btn-secondary" id="rate-unlearned" style="background-color: rgba(255, 59, 48, 0.15); color: #ff453a; border: 1.5px solid transparent;" title="Phím tắt: Số 1">Chưa thuộc</button>
+              <button class="btn btn-secondary" id="rate-learning" style="background-color: rgba(255, 204, 0, 0.15); color: #ffd60a; border: 1.5px solid transparent;" title="Phím tắt: Số 2">Đang học</button>
+              <button class="btn btn-secondary" id="rate-mastered" style="background-color: rgba(52, 199, 89, 0.15); color: #30d158; border: 1.5px solid transparent;" title="Phím tắt: Số 3">Đã thuộc</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Flashcard workspace -->
+        <div class="flashcard-workspace">
+          <div class="deck-info">
+            <h2 id="flashcard-lesson-title" style="font-family: var(--font-heading); font-size: 24px; font-weight: 700; color: var(--text-primary);">Bài học số 1</h2>
+            <div class="deck-info-progress">
+              <span id="card-counter-label" style="font-weight: 600;">1 / 24</span>
+              <div class="progress-bar-bg" style="width: 120px;">
+                <div class="progress-bar-fill" id="card-progress-bar-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flashcard Container -->
+          <div class="card-container" id="flashcard">
+            <div class="card-inner" id="card-inner">
+              
+              <!-- Front Face -->
+              <div class="card-face card-front">
+                <div class="card-pos-badge" id="card-pos-front">N</div>
+                <button class="card-tts-btn" id="card-tts-btn" title="Nghe phát âm (Phím tắt: V)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                </button>
+                <div class="jp-word-display" id="card-word-front">わたし</div>
+                <div class="jp-kanji-display" id="card-kanji-front">私</div>
+                <div class="card-hint-prompt">Chạm vào thẻ để lật xem ý nghĩa</div>
+              </div>
+              
+              <!-- Back Face -->
+              <div class="card-face card-back">
+                <div class="card-back-header">
+                  <div class="card-back-jp" id="card-back-jp">わたし</div>
+                  <div class="card-back-kanji" id="card-back-kanji">私</div>
+                </div>
+                
+                <div class="card-back-body">
+                  <div class="card-sino-viet" id="card-back-sino-viet">TƯ</div>
+                  <div class="card-meaning" id="card-back-meaning">Tôi</div>
+                  <div class="card-notes" id="card-back-notes">Dùng xưng hô ngôi thứ nhất trong giao tiếp thông thường.</div>
+                </div>
+                
+                <div class="card-hint-prompt">Chạm để quay lại mặt trước</div>
+              </div>
+              
+            </div>
+          </div>
+
+          <!-- Control actions underneath card -->
+          <div class="card-controls">
+            <button class="btn btn-secondary" id="control-prev" title="Thẻ trước đó (Phím tắt: Mũi tên trái)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              Trước
+            </button>
+            <button class="btn btn-primary" id="control-flip" style="background-color: var(--accent-blue); box-shadow: 0 4px 14px var(--accent-blue-glow);" title="Lật thẻ học (Phím tắt: Space)">
+              Lật thẻ
+            </button>
+            <button class="btn btn-secondary" id="control-shuffle" title="Trộn thứ tự thẻ">Trộn thẻ</button>
+            <button class="btn btn-secondary" id="control-next" title="Thẻ tiếp theo (Phím tắt: Mũi tên phải)">
+              Sau
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+
+          <div class="shortcut-helper">
+            Mẹo: Sử dụng phím <strong>Space</strong> để lật thẻ, phím <strong>← / →</strong> để lùi/tiến. Nhấn <strong>1, 2, 3</strong> ở mặt sau để chấm điểm thuộc.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. QUIZ SECTION -->
+    <section id="quiz-section" class="section">
+      <div class="quiz-workspace">
+        <div class="quiz-card">
+          
+          <!-- Quiz Selector Header -->
+          <div class="quiz-header" style="margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-weight:600;">Luyện tập:</span>
+              <select class="select-filter" id="quiz-lesson-select" style="height: 36px; padding: 0 8px; font-size:13px;">
+                <option value="1">Bài 1</option>
+                <option value="2">Bài 2</option>
+                <option value="3">Bài 3</option>
+                <option value="4">Bài 4</option>
+                <option value="5">Bài 5</option>
+                <option value="6">Bài 6</option>
+                <option value="7">Bài 7</option>
+                <option value="8">Bài 8</option>
+                <option value="9">Bài 9</option>
+              </select>
+            </div>
+            <div class="quiz-score-badge" id="quiz-score-value">Điểm: 0 / 0</div>
+          </div>
+          
+          <!-- Game Play UI -->
+          <div id="quiz-game-panel">
+            <div class="progress-bar-bg" style="height: 4px; margin-bottom: 24px;">
+              <div class="progress-bar-fill" id="quiz-progress-bar-fill" style="width: 0%; background-color: var(--accent-blue);"></div>
+            </div>
+            
+            <div id="quiz-question-counter" style="font-size:12px; color:var(--text-muted); font-weight:600; text-transform:uppercase;">Câu hỏi 1 / 10</div>
+            
+            <div class="quiz-question-container">
+              <div class="quiz-question-type" id="quiz-question-type">Chọn nghĩa chính xác của từ:</div>
+              <div class="quiz-question-text" id="quiz-question-text">わたし</div>
+            </div>
+            
+            <div class="quiz-options-grid" id="quiz-options-grid">
+              <!-- Rendered by JS -->
+            </div>
+            
+            <!-- Question Explanation Details (reveal after answer) -->
+            <div class="quiz-explanation" id="quiz-explanation">
+              <div class="quiz-explanation-jp" id="quiz-exp-word">わたし</div>
+              <div class="quiz-explanation-details" style="margin-top: 12px;">
+                <div>Hán tự: <strong id="quiz-exp-kanji">私</strong></div>
+                <div>Âm Hán Việt: <strong id="quiz-exp-sino-viet">TƯ</strong></div>
+                <div>Từ loại: <strong id="quiz-exp-pos">N</strong></div>
+                <div>Ý nghĩa giải thích: <strong id="quiz-exp-meaning" style="color: var(--text-primary)">Tôi (ngôi thứ nhất)</strong></div>
+              </div>
+            </div>
+            
+            <div class="quiz-action-bar">
+              <button class="btn btn-primary" id="quiz-next-btn" style="background-color: var(--accent-blue); box-shadow:0 4px 12px var(--accent-blue-glow); display:none;">
+                Câu tiếp theo
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Results UI -->
+          <div id="quiz-results-panel" class="quiz-results-screen" style="display: none;">
+            <div class="results-emoji" id="results-emoji">🏆</div>
+            <h2 style="font-family:var(--font-heading); font-size:28px; margin-bottom:8px;">Hoàn thành trắc nghiệm!</h2>
+            <p id="results-message" style="color:var(--text-secondary); margin-bottom:24px;">Bạn đã hoàn thành rất tốt bài trắc nghiệm.</p>
+            
+            <div class="results-score-circle">
+              <span class="score" id="results-score">8/10</span>
+              <span class="lbl">chính xác</span>
+            </div>
+            
+            <!-- List of wrong answers to review -->
+            <div class="wrong-words-review" id="quiz-wrong-review" style="display:none;">
+              <h5>Các từ bạn đã trả lời sai (hãy ôn lại):</h5>
+              <div id="quiz-wrong-list">
+                <!-- WRONG ANSWERS HERE -->
+              </div>
+            </div>
+            
+            <button class="btn btn-primary" id="quiz-restart-btn">Làm bài test mới</button>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GRAMMAR SECTION -->
+    <section id="grammar-section" class="section">
+      <div class="glass-panel" style="padding: 24px; margin-bottom: 24px;">
+        <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 700; margin-bottom: 4px;" id="grammar-lesson-title">Tóm tắt ngữ pháp bài 1</h2>
+        <p style="color: var(--text-secondary); font-size: 14px;">Học và ôn tập các cấu trúc ngữ pháp Minna no Nihongo mẫu câu cốt lõi.</p>
+      </div>
+      
+      <div class="grammar-layout">
+        <!-- Left Sidebar selector -->
+        <aside class="grammar-sidebar" id="grammar-sidebar">
+          <!-- Populated by JS -->
+        </aside>
+        
+        <!-- Main cards panel -->
+        <div class="grammar-workspace" id="grammar-workspace">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DICTIONARY SECTION -->
+    <section id="dictionary-section" class="section">
+      <div class="glass-panel" style="padding: 24px; margin-bottom: 24px;">
+        <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 700; margin-bottom: 12px;">Từ điển từ vựng Bài 1 đến Bài 9</h2>
+        
+        <!-- Filters controllers -->
+        <div class="dict-controls">
+          <div class="search-input-wrapper">
+            <svg class="search-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" class="search-input" id="dict-search-input" placeholder="Tìm kiếm bằng tiếng Nhật, Kanji, âm Hán Việt hoặc nghĩa...">
+          </div>
+          
+          <select class="select-filter" id="dict-lesson-filter">
+            <option value="all">Tất cả bài học (1-9)</option>
+            <option value="1">Bài học số 1</option>
+            <option value="2">Bài học số 2</option>
+            <option value="3">Bài học số 3</option>
+            <option value="4">Bài học số 4</option>
+            <option value="5">Bài học số 5</option>
+            <option value="6">Bài học số 6</option>
+            <option value="7">Bài học số 7</option>
+            <option value="8">Bài học số 8</option>
+            <option value="9">Bài học số 9</option>
+          </select>
+          
+          <select class="select-filter" id="dict-pos-filter">
+            <option value="all">Tất cả loại từ</option>
+            <option value="N">Danh từ (N)</option>
+            <option value="V">Động từ (V)</option>
+            <option value="A な">Tính từ đuôi な</option>
+            <option value="A い">Tính từ đuôi い</option>
+            <option value="Adv">Trạng từ</option>
+          </select>
+        </div>
+        
+        <!-- Vocabulary Table representation -->
+        <div class="dict-table-container">
+          <table class="dict-table">
+            <thead>
+              <tr>
+                <th style="width: 80px;">Bài học</th>
+                <th style="width: 180px;">Cách viết (Kana)</th>
+                <th style="width: 160px;">Chữ Hán (Kanji)</th>
+                <th style="width: 140px;">Âm Hán Việt</th>
+                <th style="width: 100px;">Từ loại</th>
+                <th>Ý nghĩa (Việt)</th>
+                <th style="width: 60px; text-align: right;">Âm thanh</th>
+              </tr>
+            </thead>
+            <tbody id="dict-table-body">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+        
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p style="margin-bottom: 6px;">Nihongo Deck - Ứng dụng ghi nhớ từ vựng giáo trình Minna no Nihongo I (Bài 1 - 9).</p>
+      <p style="font-size: 12px; opacity: 0.6;">&copy; 2026 Nihongo Deck. Thiết kế chuẩn thẩm mỹ cao, hỗ trợ học tập đắc lực.</p>
+    </div>
+  </footer>
+
+  <!-- Include vocabulary dataset first, then main script -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
